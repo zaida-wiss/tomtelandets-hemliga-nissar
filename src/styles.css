@@ -74,76 +74,81 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+@theme inline {
+  --color-julrod: var(--julrod);
+  --color-gran: var(--gran);
+  --color-guld: var(--guld);
+  --color-guld-ljus: var(--guld-ljus);
+  --color-rubrik: var(--rubrik);
+  --color-tra: var(--tra);
+  --color-pergament: var(--pergament);
+  --color-natt: var(--natt);
+  --color-natt-djup: var(--natt-djup);
+  --color-varmvit: var(--varmvit);
+  --color-klar: var(--klar);
+  --color-vantar: var(--vantar);
+  --color-varning: var(--varning);
+  --color-glas-kant: var(--glas-kant);
+  --font-saga: Georgia, "Iowan Old Style", "Times New Roman", serif;
 }
 
+/* Tomteland: en enda varm vinternatt. Samma värden i ljust och mörkt läge. */
+:root,
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  --radius: 1rem;
+
+  --julrod: oklch(0.42 0.144 25.2);
+  --gran: oklch(0.377 0.06 157.7);
+  --guld: oklch(0.75 0.122 82.2);
+  --guld-ljus: oklch(0.885 0.132 86.6);
+  --rubrik: oklch(0.901 0.106 84.7);
+  --tra: oklch(0.368 0.062 51.2);
+  --pergament: oklch(0.907 0.061 85);
+  --natt: oklch(0.295 0.072 258.4);
+  --natt-djup: oklch(0.209 0.053 262.1);
+  --glas: oklch(0.246 0.062 259.2);
+  --varmvit: oklch(0.975 0.038 93.8);
+  --klar: oklch(0.778 0.147 147.7);
+  --vantar: oklch(0.821 0.149 72.1);
+  --varning: oklch(0.709 0.183 27.7);
+  --glas-kant: oklch(1 0 0 / 22%);
+
+  --skugga-guld: 0 0.06em 0 oklch(0.52 0.11 70), 0 0.12em 0.3em oklch(0.15 0.05 260 / 70%);
+  --glod-guld: 0 0 0 3px var(--guld-ljus), 0 0 40px oklch(0.885 0.132 86.6 / 55%);
+
+  --background: var(--natt-djup);
+  --foreground: var(--varmvit);
+  --card: var(--glas);
+  --card-foreground: var(--varmvit);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: var(--guld-ljus);
+  --primary-foreground: oklch(0.25 0.05 60);
+  --secondary: var(--natt);
+  --secondary-foreground: var(--varmvit);
+  --muted: var(--natt);
+  --muted-foreground: oklch(0.82 0.04 250);
+  --accent: var(--natt);
+  --accent-foreground: var(--varmvit);
+  --destructive: var(--varning);
+  --destructive-foreground: oklch(0.2 0.05 30);
+  --border: var(--glas-kant);
+  --input: var(--glas-kant);
+  --ring: var(--guld-ljus);
+  --chart-1: var(--guld);
+  --chart-2: var(--klar);
+  --chart-3: var(--vantar);
+  --chart-4: var(--varning);
+  --chart-5: var(--julrod);
+  --sidebar: var(--glas);
+  --sidebar-foreground: var(--varmvit);
+  --sidebar-primary: var(--guld-ljus);
+  --sidebar-primary-foreground: oklch(0.25 0.05 60);
+  --sidebar-accent: var(--natt);
+  --sidebar-accent-foreground: var(--varmvit);
+  --sidebar-border: var(--glas-kant);
+  --sidebar-ring: var(--guld-ljus);
 }
 
 @layer base {
@@ -154,5 +159,107 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-saga);
   }
+
+  :focus-visible {
+    outline: 3px solid var(--guld-ljus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Frostat glas: spelets enda panelstil. */
+@utility glas {
+  background-color: color-mix(in oklab, var(--glas) 42%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glas-kant);
+  color: var(--varmvit);
+}
+
+@utility glas-tat {
+  background-color: color-mix(in oklab, var(--glas) 72%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glas-kant);
+  color: var(--varmvit);
+}
+
+@utility titel-guld {
+  font-family: var(--font-saga);
+  font-weight: 700;
+  color: var(--guld-ljus);
+  text-shadow: var(--skugga-guld);
+  letter-spacing: 0.01em;
+}
+
+@utility glod-guld {
+  box-shadow: var(--glod-guld);
+}
+
+@utility text-skugga {
+  text-shadow: 0 2px 8px oklch(0.12 0.04 260 / 85%);
+}
+
+@utility knapp-guld {
+  background: linear-gradient(180deg, var(--guld-ljus), var(--guld));
+  color: oklch(0.25 0.05 60);
+  font-weight: 700;
+  border: 2px solid oklch(0.95 0.09 90);
+  box-shadow: 0 6px 0 oklch(0.5 0.1 70), 0 14px 30px oklch(0.1 0.04 260 / 55%);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  &:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 oklch(0.5 0.1 70), 0 6px 14px oklch(0.1 0.04 260 / 55%);
+  }
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+@utility knapp-rod {
+  background: linear-gradient(180deg, oklch(0.5 0.17 26), var(--julrod));
+  color: var(--varmvit);
+  font-weight: 700;
+  border: 4px solid var(--guld);
+  box-shadow: 0 8px 0 oklch(0.28 0.1 25), 0 18px 40px oklch(0.1 0.04 260 / 60%);
+  transition: transform 120ms ease;
+  &:active {
+    transform: translateY(4px);
+  }
+}
+
+@utility knapp-gron {
+  background: linear-gradient(180deg, oklch(0.46 0.08 157), var(--gran));
+  color: var(--varmvit);
+  font-weight: 700;
+  border: 4px solid var(--guld);
+  box-shadow: 0 8px 0 oklch(0.25 0.05 157), 0 18px 40px oklch(0.1 0.04 260 / 60%);
+  transition: transform 120ms ease;
+  &:active {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes tona-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility tona-in {
+  animation: tona-in 500ms ease both;
 }
