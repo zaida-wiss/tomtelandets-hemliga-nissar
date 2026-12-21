@@ -230,7 +230,7 @@ function Tv({ steg }: { steg: number }) {
   const p = useProto();
   const id = STEG[steg]?.id;
   const bakgrund =
-    id === "berattar" || id === "wyr" || id === "avslojande"
+    id === "bok" || id === "gissning"
       ? bibliotek
       : id === "auktion"
         ? verkstad
@@ -254,7 +254,7 @@ function Tv({ steg }: { steg: number }) {
           {id === "start" && <TvStart />}
           {id === "lobby" && <TvLobby />}
           {id === "nissar" && <TvNissar />}
-          {id === "berattar" && <TvKort rubrik="Gamla biblioteket" remsa="Lyssna på berättaren" />}
+          {id === "berattar" && <TvKort rubrik="Torget i byn" remsa="Lyssna på berättaren" />}
           {id === "wyr" && <TvWyr avslojat={false} />}
           {id === "avslojande" && <TvWyr avslojat />}
           {id === "auktion" && <TvAuktion />}
@@ -281,23 +281,23 @@ function Mobil({ steg }: { steg: number }) {
         {id === "nissar" && <MobilDuAr bakgrund={byn} />}
         {id === "berattar" && (
           <MobilTyst
-            bakgrund={bibliotek}
+            bakgrund={byn}
             rader={[
-              "I kväll samlas vi i gamla biblioteket.",
+              "I kväll samlas vi på torget i byn.",
               "Någon har smält ett stort hål i isen, mitt i skridskobanan.",
               "Tio platser. Tio lekar. Ett mysterium.",
               "Titta upp på TV:n nu.",
             ]}
           />
         )}
-        {id === "wyr" && <MobilWyr bakgrund={bibliotek} />}
+        {id === "wyr" && <MobilWyr bakgrund={byn} />}
         {id === "avslojande" && (
           <MobilTyst
-            bakgrund={bibliotek}
+            bakgrund={byn}
             underMinispel
             rader={[
               "Nu får vi se var alla ställde sig.",
-              `${kompis} ställde sig vid pepparkakorna.`,
+              `${kompis} byggde en rutschbana.`,
               "Och vem kände sin kompis bäst?",
             ]}
             slut={
@@ -314,7 +314,7 @@ function Mobil({ steg }: { steg: number }) {
           />
         )}
         {id === "auktion" && <MobilBud bakgrund={verkstad} />}
-        {id === "bok" && <Detektivbok bakgrund={byn} />}
+        {id === "bok" && <Detektivbok bakgrund={bibliotek} />}
         {id === "gissning" && <MobilGissning bakgrund={byn} />}
         {id === "final" && <MobilGissning bakgrund={byn} final />}
       </div>

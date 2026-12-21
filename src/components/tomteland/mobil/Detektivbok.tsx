@@ -29,7 +29,7 @@ import {
   type Relationstyp,
   type Trans,
 } from "@/lib/tomteland/data";
-import { klampMisstanke, stegaMisstanke } from "@/lib/tomteland/regler";
+import { MISSTANKE_START, klampMisstanke, stegaMisstanke } from "@/lib/tomteland/regler";
 import { useProto } from "@/lib/tomteland/state";
 import { cn } from "@/lib/utils";
 import { useTransGest } from "../gester";
@@ -148,10 +148,9 @@ function Karta() {
         {v?.upptackt ? (
           <>
             <span aria-hidden>{v.symbol}</span> {v.namn}
-            {v.forslag && <Forslag />}
           </>
         ) : (
-          <>Okänd plats {v?.forslag && <Forslag />}</>
+          <>Okänd plats</>
         )}
       </p>
       {vald === GRUPPENS_PLATS && (
@@ -278,17 +277,18 @@ function Relationer() {
 
 // ── Misstankar och strykning ────────────────────────────────────────
 const NIVATEXT: Record<number, string> = {
-  [-1]: "Struken",
-  0: "Neutral",
-  1: "Lite misstänkt",
-  2: "Ganska misstänkt",
-  3: "Mycket misstänkt",
+  0: "Grad 0, fri från misstanke",
+  1: "Grad 1",
+  2: "Grad 2",
+  3: "Grad 3",
+  4: "Grad 4",
+  5: "Grad 5, mest misstänkt",
 };
 
 function Rad({ nyckel, namn, bild }: { nyckel: string; namn: string; bild: ReactNode }) {
   const p = useProto();
   const skala = useSkala();
-  const v = p.misstankar[nyckel] ?? 0;
+  const v = p.misstankar[nyckel] ?? MISSTANKE_START;
   const start = useRef<{ x: number; v: number; flyttad: boolean } | null>(null);
   const satt = (ny: number) => {
     if (ny !== v) p.setMisstanke(nyckel, ny);
@@ -298,8 +298,8 @@ function Rad({ nyckel, namn, bild }: { nyckel: string; namn: string; bild: React
       role="slider"
       tabIndex={0}
       aria-label={namn}
-      aria-valuemin={-1}
-      aria-valuemax={3}
+      aria-valuemin={0}
+      aria-valuemax={5}
       aria-valuenow={v}
       aria-valuetext={NIVATEXT[v]}
       className="glas relative flex min-h-[60px] cursor-ew-resize touch-pan-y select-none items-center gap-3 overflow-hidden rounded-2xl px-3"
@@ -310,7 +310,7 @@ function Rad({ nyckel, namn, bild }: { nyckel: string; namn: string; bild: React
       onPointerMove={(e) => {
         const s = start.current;
         if (!s) return;
-        const steg = Math.round((e.clientX - s.x) / (46 * skala));
+        const steg = Math.round((e.clientX - s.x) / (34 * skala));
         if (steg !== 0) s.flyttad = true;
         if (s.flyttad) satt(klampMisstanke(s.v + steg));
       }}
@@ -333,20 +333,20 @@ function Rad({ nyckel, namn, bild }: { nyckel: string; namn: string; bild: React
       <div
         aria-hidden
         className="absolute inset-y-0 left-0 bg-guld-ljus/25 transition-[width] duration-200"
-        style={{ width: v > 0 ? `${(v / 3) * 100}%` : 0 }}
+        style={{ width: `${(v / 5) * 100}%` }}
       />
-      <span className={cn("relative shrink-0", v === -1 && "opacity-40 grayscale")}>{bild}</span>
-      <span className={cn("relative min-w-0 flex-1 text-[18px] font-bold leading-tight", v === -1 && "line-through opacity-55")}>
+      <span className={cn("relative shrink-0", v === 0 && "opacity-40 grayscale")}>{bild}</span>
+      <span className={cn("relative min-w-0 flex-1 text-[18px] font-bold leading-tight", v === 0 && "line-through opacity-55")}>
         {namn}
       </span>
       <span aria-hidden className="relative flex shrink-0 items-center gap-1">
-        {v === -1 ? (
+        {v === 0 ? (
           <X className="size-7 text-varning" strokeWidth={3} />
         ) : (
-          [1, 2, 3].map((i) => (
+          [1, 2, 3, 4, 5].map((i) => (
             <Search
               key={i}
-              className={cn("size-6", i <= v ? "text-guld-ljus" : "text-varmvit/25")}
+              className={cn("size-5", i <= v ? "text-guld-ljus" : "text-varmvit/25")}
               strokeWidth={i <= v ? 3 : 2}
             />
           ))
@@ -372,8 +372,8 @@ function Misstankar() {
       <ul aria-label="Din misstankemätare" className="grid grid-cols-4 gap-2">
         {KATEGORIER.map((k, i) => {
           const topp = k.val
-            .map((v) => ({ v, n: p.misstankar[`${k.k}:${v.id}`] ?? 0 }))
-            .filter((x) => x.n > 0)
+            .map((v) => ({ v, n: p.misstankar[`${k.k}:${v.id}`] ?? MISSTANKE_START }))
+            .filter((x) => x.n > MISSTANKE_START)
             .sort((a, b) => b.n - a.n)[0];
           return (
             <li key={k.k}>
@@ -396,7 +396,7 @@ function Misstankar() {
           );
         })}
       </ul>
-      <div className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-1">
+      <div className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-hidden">
         {kat.val.map((v) => (
           <Rad
             key={v.id}
@@ -414,7 +414,7 @@ function Misstankar() {
           />
         ))}
       </div>
-      <Diskret>Dra åt höger: mer misstänkt. Dra åt vänster: stryk. Eller tryck för att stega.</Diskret>
+      <Diskret>Grad 0 till 5, alla börjar på 3. Dra åt höger eller vänster, eller tryck för att stega.</Diskret>
     </>
   );
 }

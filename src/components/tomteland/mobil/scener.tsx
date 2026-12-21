@@ -327,10 +327,10 @@ export function MobilWyr({ bakgrund }: Bg) {
         </GuldKnapp>
       }
     >
-      <p className="glas mt-2 rounded-2xl px-4 py-2.5 text-center text-[20px] leading-snug">
+      <p className="glas mt-2 rounded-2xl px-4 py-2 text-center text-[17px] leading-snug">
         {WYR_FRAGA}
       </p>
-      <div className="mt-3 grid grid-cols-2 gap-3">
+      <div className="mt-2 grid grid-cols-2 gap-2">
         {RUTOR.map((r) => (
           <button
             key={r.id}
@@ -339,19 +339,17 @@ export function MobilWyr({ bakgrund }: Bg) {
             disabled={fas === "klar"}
             onClick={() => stall(r.id)}
             className={cn(
-              "glas flex h-[132px] flex-col items-center rounded-3xl p-2 text-[19px] font-bold leading-tight transition-transform",
+              "glas relative flex h-[118px] flex-col items-center overflow-hidden rounded-2xl p-1.5 pt-[52px] text-[13px] font-bold leading-tight transition-transform",
               over === r.id && "glod-guld scale-[1.04]",
             )}
           >
+            <img src={r.bild} alt="" className="absolute inset-x-0 top-0 h-[48px] w-full object-cover" />
             <span>
-              <span aria-hidden className="mr-1.5 text-rubrik">
-                {r.form}
-              </span>
               {r.text}
             </span>
-            <span className="mt-auto flex gap-1">
-              {p.wyr.egen === r.id && <NisseAvatar nisse={jag} className="w-[58px]" />}
-              {p.wyr.kompis === r.id && <NisseAvatar nisse={kompis} className="w-[58px]" />}
+            <span className="absolute left-1 top-1 flex gap-1">
+              {p.wyr.egen === r.id && <NisseAvatar nisse={jag} className="w-[42px]" />}
+              {p.wyr.kompis === r.id && <NisseAvatar nisse={kompis} className="w-[42px]" />}
             </span>
           </button>
         ))}
@@ -359,8 +357,8 @@ export function MobilWyr({ bakgrund }: Bg) {
       <div className="flex flex-1 flex-col items-center justify-center gap-1" aria-live="polite">
         {aktiv ? (
           <>
-            <p className="text-[24px] font-bold text-guld-ljus">
-              {fas === "egen" ? "Var står du?" : `Var tror du att ${aktiv.namn} står?`}
+            <p className="text-[20px] font-bold text-guld-ljus">
+              {fas === "egen" ? "Vad gör du?" : `Vad tror du att ${aktiv.namn} gör?`}
             </p>
             <Dragbar
               key={aktiv.id}
@@ -368,9 +366,9 @@ export function MobilWyr({ bakgrund }: Bg) {
               onSlapp={stall}
               onOver={setOver}
             >
-              <Nisse nisse={aktiv} className="pointer-events-none h-[150px]" />
+              <Nisse nisse={aktiv} className="pointer-events-none h-[104px]" />
             </Dragbar>
-            <Diskret>Dra nissen dit, eller tryck på en ruta</Diskret>
+            
           </>
         ) : (
           <p className="flex items-center gap-2 text-[24px] font-bold text-klar">
@@ -589,7 +587,7 @@ export function MobilGissning({ bakgrund, final }: Bg & { final?: boolean }) {
       >
         {kat.val.map((v) => {
           const vald = g[kat.k] === v.id;
-          const struken = (p.misstankar[`${kat.k}:${v.id}`] ?? 0) === -1;
+          const struken = (p.misstankar[`${kat.k}:${v.id}`] ?? 3) === 0;
           return (
             <button
               key={v.id}

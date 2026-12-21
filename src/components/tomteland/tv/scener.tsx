@@ -245,27 +245,25 @@ export function TvWyr({ avslojat }: { avslojat: boolean }) {
   return (
     <div className="flex h-full flex-col items-center justify-between">
       <Titelskylt
-        rubrik={WYR_FRAGA}
-        remsa={avslojat ? "Så här ställde ni er" : "Fråga 1 av 8 · Ställ din nisse på mobilen"}
+        rubrik="Would you rather"
+        remsa={WYR_FRAGA}
       />
-      <ul className="grid w-full grid-cols-4 gap-5">
+      <ul className="grid w-full grid-cols-5 gap-4">
         {RUTOR.map((r) => (
           <li
             key={r.id}
-            className="glas relative flex h-[330px] flex-col items-center rounded-[28px] p-4 text-center"
+            className="glas relative flex h-[370px] flex-col items-center overflow-hidden rounded-[28px] pb-2 text-center"
           >
-            <span aria-hidden className="absolute left-4 top-3 text-[30px] leading-none text-rubrik">
-              {r.form}
-            </span>
-            <p className="px-7 text-[30px] font-bold leading-tight">{r.text}</p>
+            <img src={r.bild} alt="" className="h-[120px] w-full rounded-t-[26px] object-cover" />
+            <p className="px-2 pt-2 text-[24px] font-bold leading-tight">{r.text}</p>
             {avslojat ? (
               <ul className="mt-auto flex items-end justify-center gap-1">
                 {NISSAR.filter((n) => placering[n.id] === r.id).map((n) => (
                   <li key={n.id} className="tona-in flex flex-col items-center">
-                    <Nisse nisse={n} className="w-[86px]" />
+                    <Nisse nisse={n} className="w-[52px]" />
                     <span
                       className={cn(
-                        "mt-1 rounded-full px-2 text-[24px] font-bold",
+                        "mt-1 rounded-full px-2 text-[22px] font-bold",
                         traffade.has(n.id) && "bg-guld-ljus text-natt-djup",
                       )}
                     >
@@ -275,9 +273,7 @@ export function TvWyr({ avslojat }: { avslojat: boolean }) {
                 ))}
               </ul>
             ) : (
-              <span aria-hidden className="m-auto text-[120px] leading-none text-varmvit/25">
-                {r.form}
-              </span>
+              <span />
             )}
           </li>
         ))}
@@ -450,8 +446,8 @@ export function TvFinal() {
         ))}
       </ul>
       <p className="glas max-w-[1100px] rounded-[28px] px-8 py-4 text-center text-[30px] leading-snug">
-        Sixten övade skridskor i smyg och ställde lyktan på isen. Där glömde han den, och
-        den smälte ett hål mitt i skridskobanan. Det var ett misstag.
+        Sixten ville hjälpa till och lysa upp skridskobanan. Han ställde lyktan på isen,
+        och den smälte ett hål mitt i banan.
       </p>
       <p className="titel-guld flex items-center gap-4 text-[52px] leading-none">
         <NisseAvatar nisse={vinnare} className="glod-guld w-[80px]" />

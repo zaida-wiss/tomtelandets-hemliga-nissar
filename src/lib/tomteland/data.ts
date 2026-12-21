@@ -47,6 +47,12 @@ export const NISSAR: Nisse[] = [
   { id: "love", spelare: "Milo", namn: "Love", roll: "Skridskoslipare", hem: "Frusna sjön", bild: n6, ansikte: a5 },
 ];
 
+export function nisse(id: string): Nisse {
+  const n = NISSAR.find((x) => x.id === id);
+  if (!n) throw new Error(`Okänd nisse: ${id}`);
+  return n;
+}
+
 /** Lediga utseenden som spelaren kan slumpa mellan före spelstart. */
 export const UTSEENDEN = [n4, n7, n8];
 /** Lediga nissenamn ur spelets lista. */
