@@ -1,6 +1,7 @@
 // Spelregler som går att räkna på, fria från gränssnitt.
 
-export type Ruta = "A" | "B" | "C" | "D";
+/** Would you rather har fem svar per fråga. Startplatsen är aldrig ett svar. */
+export type Ruta = "A" | "B" | "C" | "D" | "E";
 
 /** Rätt gissning i Would you rather ger så här mycket till båda. */
 export const TRAFF_BELONING = 50;
@@ -8,7 +9,7 @@ export const TRAFF_BELONING = 50;
 export type Kompisgissning = { kompis: string; ruta: Ruta };
 
 /**
- * Would you rather: en träff är när gissaren ställt sin nissekompis i den ruta
+ * Would you rather: en träff är när gissaren ställt sin nissekompis på det svar
  * kompisen själv valde. Både gissaren och den gissade får belöningen.
  */
 export function raknaTraffar(
@@ -29,6 +30,21 @@ export function raknaTraffar(
   return { vinst, traffar };
 }
 
+/**
+ * Markeringen vid en nisse på TV:n efter en fråga. Två saker bedöms var för sig:
+ * gissade jag rätt om min nissekompis, och gissade någon rätt om mig?
+ */
+export type Markering = "bada" | "egen" | "gissad" | "ingen";
+
+export function markering(
+  id: string,
+  traffar: { gissare: string; kompis: string }[],
+): Markering {
+  const egen = traffar.some((t) => t.gissare === id);
+  const gissad = traffar.some((t) => t.kompis === id);
+  return egen && gissad ? "bada" : egen ? "egen" : gissad ? "gissad" : "ingen";
+}
+
 export type Gissning = { skyldig: string; foremal: string; plats: string; motiv: string };
 
 /** En fel gissning får bara veta hur många delar som var rätt, aldrig vilka. */
@@ -37,14 +53,21 @@ export function antalRatt(gissning: Partial<Gissning>, sanning: Gissning): numbe
     .length;
 }
 
-/** Misstankeskalan: -1 struken, 0 neutral, 1–3 allt mer misstänkt. */
-export const MISSTANKE_MIN = -1;
-export const MISSTANKE_MAX = 3;
+/** Misstankegrader: 0 är fri från misstanke (struken), 5 är mest misstänkt. Alla börjar på 3. */
+export const MISSTANKE_MIN = 0;
+export const MISSTANKE_MAX = 5;
+export const MISSTANKE_START = 3;
 
+/** Tryck stegar uppåt och börjar om från 0 efter 5. */
 export function stegaMisstanke(nu: number): number {
   return nu >= MISSTANKE_MAX ? MISSTANKE_MIN : nu + 1;
 }
 
 export function klampMisstanke(v: number): number {
   return Math.max(MISSTANKE_MIN, Math.min(MISSTANKE_MAX, Math.round(v)));
+}
+
+/** Listan visas med högst grad överst och i bokstavsordning inom samma grad. */
+export function sorteraMisstankar<T extends { namn: string; grad: number }>(lista: T[]): T[] {
+  return [...lista].sort((a, b) => b.grad - a.grad || a.namn.localeCompare(b.namn, "sv"));
 }

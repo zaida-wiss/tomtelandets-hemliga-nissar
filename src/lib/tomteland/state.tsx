@@ -7,7 +7,10 @@ import {
   JAG,
   MIN_KOMPIS,
   NISSAR,
+  NISSENAMN,
   SALDO_EFTER_MINISPEL,
+  UTSEENDEN,
+  type Nisse,
   type NisseId,
   type Trans,
 } from "./data";
@@ -17,6 +20,11 @@ export type Proto = {
   steg: number;
   gaTill: (steg: number) => void;
   nasta: () => void;
+  /** Alla nissar, med spelarens egna val av namn och utseende inräknade. */
+  nissar: Nisse[];
+  nisse: (id: string) => Nisse;
+  profil: Profil;
+  setProfil: (v: Profil) => void;
   foto: Trans;
   setFoto: (t: Trans) => void;
   ansluten: boolean;
@@ -37,6 +45,9 @@ export type Proto = {
   setMisstanke: (nyckel: string, v: number) => void;
 };
 
+/** Det spelaren själv väljer före spelstart. */
+export type Profil = { namn: string; nissenamn: string; utseende: number };
+
 const Ctx = createContext<Proto | null>(null);
 
 export function ProtoProvider({
@@ -50,6 +61,11 @@ export function ProtoProvider({
   antalSteg: number;
   children: ReactNode;
 }) {
+  const [profil, setProfil] = useState<Profil>({
+    namn: "Kim",
+    nissenamn: NISSENAMN[0] ?? "Tindra",
+    utseende: 0,
+  });
   const [foto, setFoto] = useState<Trans>(FOTO_STANDARD);
   const [ansluten, setAnsluten] = useState(false);
   const [redo, setRedo] = useState(false);
@@ -60,9 +76,32 @@ export function ProtoProvider({
   const [finalForseglad, setFinalForseglad] = useState(false);
   const [misstankar, setMisstankar] = useState<Record<string, number>>({});
 
+  const nissar = useMemo(
+    () =>
+      NISSAR.map((n) =>
+        n.id === JAG
+          ? {
+              ...n,
+              spelare: profil.namn.trim() || n.spelare,
+              namn: profil.nissenamn.trim() || n.namn,
+              bild: UTSEENDEN[profil.utseende] ?? n.bild,
+            }
+          : n,
+      ),
+    [profil],
+  );
+
   const value = useMemo<Proto>(
     () => ({
       steg,
+      nissar,
+      nisse: (id) => {
+        const n = nissar.find((x) => x.id === id);
+        if (!n) throw new Error(`Okänd nisse: ${id}`);
+        return n;
+      },
+      profil,
+      setProfil,
       gaTill,
       nasta: () => gaTill(Math.min(antalSteg - 1, steg + 1)),
       foto,
@@ -84,7 +123,7 @@ export function ProtoProvider({
       misstankar,
       setMisstanke: (nyckel, v) => setMisstankar((m) => ({ ...m, [nyckel]: v })),
     }),
-    [steg, gaTill, antalSteg, foto, ansluten, redo, wyr, bud, gissning, tidigGissad, finalForseglad, misstankar],
+    [steg, gaTill, antalSteg, nissar, profil, foto, ansluten, redo, wyr, bud, gissning, tidigGissad, finalForseglad, misstankar],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -136,7 +175,7 @@ export function gissningarKvar(id: NisseId, p: Proto): number {
 }
 
 export function spelareISaldoordning(p: Proto) {
-  return NISSAR.filter((n) => n.id !== JAG || p.ansluten || p.steg >= 2)
+  return p.nissar.filter((n) => n.id !== JAG || p.ansluten || p.steg >= 2)
     .map((n) => ({ nisse: n, saldo: saldo(n.id, p) }))
     .sort((a, b) => b.saldo - a.saldo);
 }

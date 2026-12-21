@@ -4,6 +4,13 @@ import n3 from "@/assets/tomteland/nisse-3.webp";
 import n4 from "@/assets/tomteland/nisse-4.webp";
 import n5 from "@/assets/tomteland/nisse-5.webp";
 import n6 from "@/assets/tomteland/nisse-6.webp";
+import n7 from "@/assets/tomteland/nisse-7.webp";
+import n8 from "@/assets/tomteland/nisse-8.webp";
+import s1 from "@/assets/tomteland/svar-1.webp";
+import s2 from "@/assets/tomteland/svar-2.webp";
+import s3 from "@/assets/tomteland/svar-3.webp";
+import s4 from "@/assets/tomteland/svar-4.webp";
+import s5 from "@/assets/tomteland/svar-5.webp";
 import a1 from "@/assets/tomteland/ansikte-1.webp";
 import a2 from "@/assets/tomteland/ansikte-2.webp";
 import a3 from "@/assets/tomteland/ansikte-3.webp";
@@ -18,6 +25,9 @@ export type NisseId = "tindra" | "folke" | "majken" | "sixten" | "ebba" | "love"
 
 export type Nisse = {
   id: NisseId;
+  /** Spelarens riktiga namn. Visas bara tillsammans med nissenamnet i presentationen. */
+  spelare: string;
+  /** Nissenamnet: den synliga identiteten i spelet. */
   namn: string;
   roll: string;
   hem: string;
@@ -29,19 +39,18 @@ export type Nisse = {
 export const JAG: NisseId = "tindra";
 
 export const NISSAR: Nisse[] = [
-  { id: "tindra", namn: "Tindra", roll: "Lyktmakare", hem: "Torget", bild: n4, ansikte: a4 },
-  { id: "folke", namn: "Folke", roll: "Bagare", hem: "Pepparkaksbageriet", bild: n3, ansikte: a2 },
-  { id: "majken", namn: "Majken", roll: "Bibliotekarie", hem: "Gamla biblioteket", bild: n5, ansikte: a3 },
-  { id: "sixten", namn: "Sixten", roll: "Slädbyggare", hem: "Tomteverkstaden", bild: n2, ansikte: a1 },
-  { id: "ebba", namn: "Ebba", roll: "Klockare", hem: "Kyrkan", bild: n1, ansikte: a6 },
-  { id: "love", namn: "Love", roll: "Skridskoslipare", hem: "Frusna sjön", bild: n6, ansikte: a5 },
+  { id: "tindra", spelare: "Kim", namn: "Tindra", roll: "Lyktmakare", hem: "Torget i byn", bild: n4, ansikte: a4 },
+  { id: "folke", spelare: "Alva", namn: "Folke", roll: "Bagare", hem: "Pepparkaksbageriet", bild: n3, ansikte: a2 },
+  { id: "majken", spelare: "Noor", namn: "Majken", roll: "Bibliotekarie", hem: "Gamla biblioteket", bild: n5, ansikte: a3 },
+  { id: "sixten", spelare: "Sam", namn: "Sixten", roll: "Slädbyggare", hem: "Tomteverkstaden", bild: n2, ansikte: a1 },
+  { id: "ebba", spelare: "Juni", namn: "Ebba", roll: "Klockare", hem: "Kyrkan", bild: n1, ansikte: a6 },
+  { id: "love", spelare: "Milo", namn: "Love", roll: "Skridskoslipare", hem: "Frusna sjön", bild: n6, ansikte: a5 },
 ];
 
-export function nisse(id: string): Nisse {
-  const n = NISSAR.find((x) => x.id === id);
-  if (!n) throw new Error(`Okänd nisse: ${id}`);
-  return n;
-}
+/** Lediga utseenden som spelaren kan slumpa mellan före spelstart. */
+export const UTSEENDEN = [n4, n7, n8];
+/** Lediga nissenamn ur spelets lista. */
+export const NISSENAMN = ["Tindra", "Kanel", "Lingon", "Frost", "Mistel", "Kotte", "Stjärna"];
 
 /** Ansiktshålets läge i nissebilden, som andel av bildens bredd och höjd. */
 export const HAL = { cx: 0.488, cy: 0.398, rx: 0.217, ry: 0.116 };
@@ -60,14 +69,17 @@ export function fotoSitterBra(t: Trans): boolean {
 
 export const SPELNUMMER = "4827";
 
-// ── Would you rather ────────────────────────────────────────────────
-export const RUTOR: { id: Ruta; text: string; form: string }[] = [
-  { id: "A", text: "Baka pepparkakor", form: "▲" },
-  { id: "B", text: "Åka pulka", form: "●" },
-  { id: "C", text: "Läsa vid brasan", form: "■" },
-  { id: "D", text: "Bygga snölykta", form: "◆" },
+// ── Would you rather (fråga 2A ur frågebanken) ─────────────────────
+export const RUTOR: { id: Ruta; text: string; bild: string }[] = [
+  { id: "A", text: "Bygger en rutschbana så att han kan åka ner", bild: s1 },
+  { id: "B", text: "Gör en plan med mått och pilar för att få ut honom", bild: s2 },
+  { id: "C", text: "Ropar ihop hela byn: tomten sitter fast!", bild: s3 },
+  { id: "D", text: "Sjunger en lugn sång så att han inte blir rädd", bild: s4 },
+  { id: "E", text: "Äter en pepparkaka och väntar, han klarar sig nog", bild: s5 },
 ];
-export const WYR_FRAGA = "Vad gör du helst en snöig julkväll?";
+/** Svarens ordning slumpas per telefon. TV:n visar alltid A till E. */
+export const MOBILORDNING: Ruta[] = ["C", "A", "E", "B", "D"];
+export const WYR_FRAGA = "En tomte har fastnat i skorstenen och vinkar. Du...";
 
 /** De andra nissarnas hemliga placeringar. */
 export const ANDRAS_PLACERING: Record<string, Ruta> = {
@@ -77,14 +89,14 @@ export const ANDRAS_PLACERING: Record<string, Ruta> = {
   ebba: "D",
   love: "A",
 };
-/** Vem varje nisse gissar på: ingen får sig själv, ingen samma som någon annan. */
+/** Vem varje nisse gissar på: ingen får sig själv och varje nisse blir gissad av exakt en. */
 export const MIN_KOMPIS: NisseId = "folke";
 export const ANDRAS_GISSNINGAR: Record<string, Kompisgissning> = {
-  folke: { kompis: "majken", ruta: "B" },
-  majken: { kompis: "sixten", ruta: "B" },
+  folke: { kompis: "majken", ruta: "C" },
+  majken: { kompis: "sixten", ruta: "E" },
   sixten: { kompis: "ebba", ruta: "A" },
-  ebba: { kompis: "love", ruta: "C" },
-  love: { kompis: "tindra", ruta: "C" },
+  ebba: { kompis: "love", ruta: "A" },
+  love: { kompis: "tindra", ruta: "D" },
 };
 
 /** Intjänat efter alla åtta frågor, utöver den fråga prototypen visar. */
@@ -97,7 +109,7 @@ export const SALDO_EFTER_MINISPEL: Record<NisseId, number> = {
   love: 250,
 };
 
-// ── Auktionen (innehållet är förslag) ───────────────────────────────
+// ── Auktionen (namn och priser är idéer, inte beslutade) ───────────────────────────────
 export const FORDELAR = [
   { id: "peka", namn: "Peka ut", text: "Bestäm vem som gör nästa utmaning" },
   { id: "frikort", namn: "Frikort", text: "Slipp en utmaning" },
@@ -110,10 +122,10 @@ export const SANNING: Gissning = {
   skyldig: "sixten",
   foremal: "lykta",
   plats: "sjon",
-  motiv: "misstag",
+  motiv: "hjalpa",
 };
 
-export type Val = { id: string; namn: string; symbol: string; forslag?: boolean };
+export type Val = { id: string; namn: string; symbol: string };
 
 export const FOREMAL: Val[] = [
   { id: "pepparkaka", namn: "Pepparkaka", symbol: "🍪" },
@@ -122,32 +134,31 @@ export const FOREMAL: Val[] = [
   { id: "korg", namn: "Korg", symbol: "🧺" },
   { id: "slade", namn: "Släde", symbol: "🛷" },
   { id: "julstjarna", namn: "Julstjärna", symbol: "⭐" },
-  { id: "bjallra", namn: "Bjällra", symbol: "🔔", forslag: true },
-  { id: "vante", namn: "Vante", symbol: "🧤", forslag: true },
 ];
 
 export type Plats = Val & { x: number; y: number; upptackt: boolean };
 export const PLATSER: Plats[] = [
-  { id: "byn", namn: "Byn", symbol: "🏘", x: 50, y: 52, upptackt: true },
+  { id: "torget", namn: "Torget i byn", symbol: "🎄", x: 50, y: 52, upptackt: true },
   { id: "bibliotek", namn: "Gamla biblioteket", symbol: "📚", x: 27, y: 38, upptackt: true },
   { id: "stigen", namn: "Skogsstigen", symbol: "🌲", x: 16, y: 70, upptackt: true },
   { id: "verkstad", namn: "Tomteverkstaden", symbol: "🔨", x: 72, y: 30, upptackt: true },
   { id: "sjon", namn: "Frusna sjön", symbol: "⛸", x: 78, y: 74, upptackt: true },
   { id: "kyrkan", namn: "Kyrkan", symbol: "⛪", x: 46, y: 18, upptackt: true },
-  { id: "torget", namn: "Torget", symbol: "🎄", x: 55, y: 66, upptackt: false },
+  { id: "bastun", namn: "Bastun", symbol: "♨", x: 55, y: 66, upptackt: false },
   { id: "bageriet", namn: "Pepparkaksbageriet", symbol: "🥨", x: 34, y: 58, upptackt: false },
-  { id: "renstallet", namn: "Renstallet", symbol: "🦌", x: 88, y: 48, upptackt: false, forslag: true },
-  { id: "posten", namn: "Postkontoret", symbol: "✉", x: 62, y: 44, upptackt: false, forslag: true },
+  { id: "renstallet", namn: "Renstallet", symbol: "🦌", x: 88, y: 48, upptackt: false },
+  { id: "posten", namn: "Julpostkontoret", symbol: "✉", x: 62, y: 44, upptackt: false },
 ];
-export const GRUPPENS_PLATS = "sjon";
+export const GRUPPENS_PLATS = "bibliotek";
 
+/** Barnlägets sex motiv. */
 export const MOTIV: Val[] = [
-  { id: "girighet", namn: "Girighet", symbol: "💰" },
-  { id: "hamnd", namn: "Hämnd", symbol: "⚡" },
-  { id: "radsla", namn: "Rädsla för att åka dit", symbol: "😨" },
-  { id: "avund", namn: "Avund", symbol: "👀" },
-  { id: "skam", namn: "Skam", symbol: "🙈" },
-  { id: "misstag", namn: "Misstag", symbol: "🤭" },
+  { id: "brattom", namn: "Hade bråttom", symbol: "🏃" },
+  { id: "busa", namn: "Ville bara busa", symbol: "😜" },
+  { id: "kompis", namn: "Ville få en kompis", symbol: "🤝" },
+  { id: "avund", namn: "Var avundsjuk", symbol: "👀" },
+  { id: "hjalpa", namn: "Ville hjälpa till", symbol: "🙌" },
+  { id: "nyfiken", namn: "Var nyfiken", symbol: "🔍" },
 ];
 
 export type Relationstyp = "van" | "granne" | "osams" | "slakt";
@@ -212,14 +223,14 @@ export const STEG: Steg[] = [
   {
     id: "berattar",
     namn: "Berättaren",
-    marke: ["Plats 1 av 10", "Gamla biblioteket"],
-    berattare: "I kväll samlas vi i gamla biblioteket. Lyssna noga nu.",
+    marke: ["Plats 1 av 10", "Torget i byn"],
+    berattare: "I kväll samlas vi på torget i byn. Lyssna noga nu.",
   },
   {
     id: "wyr",
     namn: "Would you rather",
     marke: ["Plats 1 av 10", "Would you rather"],
-    berattare: "Ställ din nisse där du hör hemma. Ingen ser vad du väljer.",
+    berattare: "Ställ din nisse på det svar som stämmer. Ingen ser vad du väljer.",
   },
   {
     id: "avslojande",
@@ -233,27 +244,27 @@ export const STEG: Steg[] = [
     marke: ["Plats 1 av 10", "Nisseauktionen"],
     berattare: "Nästa tävling kräver stadiga händer. Bjud klokt.",
     forslag:
-      "Vad som säljs, att man bjuder på en fördel i taget och hur budet läggs på mobilen är förslag.",
+      "Inte beslutat: fördelarnas namn, att man bjuder på en fördel i taget och hur budet läggs på mobilen.",
   },
   {
     id: "bok",
     namn: "Detektivboken",
-    marke: ["Plats 6 av 10", "Frusna sjön"],
-    berattare: "En ny ledtråd har hittats vid sjön. Skriv upp den i era böcker.",
+    marke: ["Plats 6 av 10", "Gamla biblioteket"],
+    berattare: "En ny ledtråd har hittats i biblioteket. Skriv upp den i era böcker.",
     forslag:
-      "Bokens flikar, kartans utseende, relationstyperna och de två sista platserna är förslag.",
+      "Inte beslutat: bokens flikar, kartans utseende, relationstyperna och hur alla 30 nissar ryms utan skroll.",
   },
   {
     id: "gissning",
     namn: "Gissning",
     marke: ["Plats 6 av 10", "Första gissningen"],
     berattare: "Nu får den som vågar gissa. Det kostar ingenting, men du har bara två försök.",
-    forslag: "Att man väljer en kategori i taget på mobilen är ett förslag.",
+    forslag: "Inte beslutat: att man väljer en kategori i taget på mobilen.",
   },
   {
     id: "final",
     namn: "Final",
-    marke: ["Plats 10 av 10", "Finalen"],
-    berattare: "Alla förseglar sin sista gissning. Sedan berättar jag hur allt hängde ihop.",
+    marke: ["Plats 10 av 10", "Final på torget"],
+    berattare: "Vill ni fråga varandra någonting innan vi bestämmer oss?",
   },
 ];

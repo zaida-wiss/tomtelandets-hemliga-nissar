@@ -88,6 +88,7 @@
   --color-klar: var(--klar);
   --color-vantar: var(--vantar);
   --color-varning: var(--varning);
+  --color-frost: var(--frost);
   --color-glas-kant: var(--glas-kant);
   --font-saga: Georgia, "Iowan Old Style", "Times New Roman", serif;
 }
@@ -112,6 +113,7 @@
   --klar: oklch(0.778 0.147 147.7);
   --vantar: oklch(0.821 0.149 72.1);
   --varning: oklch(0.709 0.183 27.7);
+  --frost: oklch(0.86 0.075 228);
   --glas-kant: oklch(1 0 0 / 22%);
 
   --skugga-guld: 0 0.06em 0 oklch(0.52 0.11 70), 0 0.12em 0.3em oklch(0.15 0.05 260 / 70%);
