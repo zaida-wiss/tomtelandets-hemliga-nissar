@@ -1,6 +1,6 @@
 import type { CSSProperties, Ref } from "react";
 import { HAL, NISSE_ASPEKT, type Nisse as NisseTyp, type Trans } from "@/lib/tomteland/data";
-import { useFoto } from "@/lib/tomteland/state";
+import { useFoto, useFotoBild } from "@/lib/tomteland/state";
 import { cn } from "@/lib/utils";
 
 const HAL_STIL: CSSProperties = {
@@ -17,7 +17,7 @@ export function FotoIHal({ src, t }: { src: string; t: Trans }) {
       src={src}
       alt=""
       draggable={false}
-      className="pointer-events-none absolute left-1/2 top-1/2 aspect-square max-w-none select-none"
+      className="pointer-events-none absolute left-1/2 top-1/2 aspect-square max-w-none select-none object-cover"
       style={{
         width: `${t.s * 100}%`,
         transform: `translate(calc(-50% + ${(t.x / t.s) * 100}%), calc(-50% + ${(t.y / t.s) * 100}%)) rotate(${t.r}deg)`,
@@ -33,14 +33,18 @@ export function Nisse({
   foto,
   halRef,
   halKlass,
+  utanFoto,
 }: {
   nisse: NisseTyp;
   className?: string;
   foto?: Trans;
   halRef?: Ref<HTMLDivElement>;
   halKlass?: string;
+  /** Tomt ansiktshål, innan spelaren har tagit sin bild. */
+  utanFoto?: boolean;
 }) {
   const sparat = useFoto(nisse.id);
+  const egen = useFotoBild(nisse.id);
   return (
     <div
       role="img"
@@ -53,7 +57,7 @@ export function Nisse({
         className="absolute overflow-hidden rounded-[50%] bg-natt"
         style={HAL_STIL}
       >
-        <FotoIHal src={nisse.ansikte} t={foto ?? sparat} />
+        {!utanFoto && <FotoIHal src={egen ?? nisse.ansikte} t={foto ?? sparat} />}
       </div>
       <img
         src={nisse.bild}
@@ -98,6 +102,22 @@ export function NisseAvatar({
       <div className="absolute" style={{ width: "132%", left: "-14.5%", top: "-52%" }}>
         <Nisse nisse={nisse} className="w-full" />
       </div>
+    </div>
+  );
+}
+
+/** Bara ansiktet, för de stående spelarkorten på TV:n. */
+export function NisseAnsikte({ nisse, className }: { nisse: NisseTyp; className?: string }) {
+  const t = useFoto(nisse.id);
+  const egen = useFotoBild(nisse.id);
+  return (
+    <div
+      role="img"
+      aria-label={nisse.namn}
+      className={cn("relative shrink-0 overflow-hidden bg-natt", className)}
+      style={{ aspectRatio: (HAL.rx * 700) / (HAL.ry * 1505) }}
+    >
+      <FotoIHal src={egen ?? nisse.ansikte} t={t} />
     </div>
   );
 }

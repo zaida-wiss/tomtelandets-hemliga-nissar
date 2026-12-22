@@ -10,7 +10,6 @@ import s1 from "@/assets/tomteland/svar-1.webp";
 import s2 from "@/assets/tomteland/svar-2.webp";
 import s3 from "@/assets/tomteland/svar-3.webp";
 import s4 from "@/assets/tomteland/svar-4.webp";
-import s5 from "@/assets/tomteland/svar-5.webp";
 import a1 from "@/assets/tomteland/ansikte-1.webp";
 import a2 from "@/assets/tomteland/ansikte-2.webp";
 import a3 from "@/assets/tomteland/ansikte-3.webp";
@@ -76,15 +75,14 @@ export function fotoSitterBra(t: Trans): boolean {
 export const SPELNUMMER = "4827";
 
 // ── Would you rather (fråga 2A ur frågebanken) ─────────────────────
-export const RUTOR: { id: Ruta; text: string; bild: string }[] = [
-  { id: "A", text: "Bygger en rutschbana så att han kan åka ner", bild: s1 },
-  { id: "B", text: "Gör en plan med mått och pilar för att få ut honom", bild: s2 },
-  { id: "C", text: "Ropar ihop hela byn: tomten sitter fast!", bild: s3 },
-  { id: "D", text: "Sjunger en lugn sång så att han inte blir rädd", bild: s4 },
-  { id: "E", text: "Äter en pepparkaka och väntar, han klarar sig nog", bild: s5 },
+export const RUTOR: { id: Ruta; symbol: string; form: string; text: string; bild: string }[] = [
+  { id: "A", symbol: "▲", form: "Triangel", text: "Bygger en rutschbana så att han kan åka ner", bild: s1 },
+  { id: "B", symbol: "●", form: "Cirkel", text: "Gör en plan med mått och pilar för att få ut honom", bild: s2 },
+  { id: "C", symbol: "■", form: "Fyrkant", text: "Ropar ihop hela byn: tomten sitter fast!", bild: s3 },
+  { id: "D", symbol: "◆", form: "Romb", text: "Sjunger en lugn sång så att han inte blir rädd", bild: s4 },
 ];
-/** Svarens ordning slumpas per telefon. TV:n visar alltid A till E. */
-export const MOBILORDNING: Ruta[] = ["C", "A", "E", "B", "D"];
+/** Svarens ordning slumpas per telefon. TV:n visar alltid ▲ ● ■ ◆. */
+export const MOBILORDNING: Ruta[] = ["C", "A", "D", "B"];
 export const WYR_FRAGA = "En tomte har fastnat i skorstenen och vinkar. Du...";
 
 /** De andra nissarnas hemliga placeringar. */
@@ -99,7 +97,7 @@ export const ANDRAS_PLACERING: Record<string, Ruta> = {
 export const MIN_KOMPIS: NisseId = "folke";
 export const ANDRAS_GISSNINGAR: Record<string, Kompisgissning> = {
   folke: { kompis: "majken", ruta: "C" },
-  majken: { kompis: "sixten", ruta: "E" },
+  majken: { kompis: "sixten", ruta: "D" },
   sixten: { kompis: "ebba", ruta: "A" },
   ebba: { kompis: "love", ruta: "A" },
   love: { kompis: "tindra", ruta: "D" },

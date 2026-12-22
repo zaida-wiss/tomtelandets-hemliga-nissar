@@ -20,8 +20,8 @@ describe("Would you rather", () => {
 
   it("ger inget vid fel gissning", () => {
     const { vinst } = raknaTraffar(
-      { tindra: "C", folke: "E" },
-      { tindra: { kompis: "folke", ruta: "D" } },
+      { tindra: "C", folke: "D" },
+      { tindra: { kompis: "folke", ruta: "B" } },
     );
     expect(vinst).toEqual({});
   });
@@ -29,7 +29,7 @@ describe("Would you rather", () => {
   it("ger 100 till den som både gissar rätt och blir rätt gissad", () => {
     const { vinst } = raknaTraffar(
       { a: "A", b: "B", c: "C" },
-      { a: { kompis: "b", ruta: "B" }, c: { kompis: "a", ruta: "A" }, b: { kompis: "c", ruta: "E" } },
+      { a: { kompis: "b", ruta: "B" }, c: { kompis: "a", ruta: "A" }, b: { kompis: "c", ruta: "D" } },
     );
     expect(vinst).toEqual({ a: 100, b: 50, c: 50 });
   });

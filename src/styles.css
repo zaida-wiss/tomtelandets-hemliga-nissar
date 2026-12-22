@@ -79,6 +79,7 @@
   --color-gran: var(--gran);
   --color-guld: var(--guld);
   --color-guld-ljus: var(--guld-ljus);
+  --color-guld-mork: var(--guld-mork);
   --color-rubrik: var(--rubrik);
   --color-tra: var(--tra);
   --color-pergament: var(--pergament);
@@ -103,6 +104,7 @@
   --gran: oklch(0.377 0.06 157.7);
   --guld: oklch(0.75 0.122 82.2);
   --guld-ljus: oklch(0.885 0.132 86.6);
+  --guld-mork: oklch(0.58 0.115 78);
   --rubrik: oklch(0.901 0.106 84.7);
   --tra: oklch(0.368 0.062 51.2);
   --pergament: oklch(0.907 0.061 85);

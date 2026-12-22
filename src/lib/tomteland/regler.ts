@@ -1,7 +1,7 @@
 // Spelregler som går att räkna på, fria från gränssnitt.
 
-/** Would you rather har fem svar per fråga. Startplatsen är aldrig ett svar. */
-export type Ruta = "A" | "B" | "C" | "D" | "E";
+/** Would you rather har fyra svar per fråga: ▲ ● ■ ◆. */
+export type Ruta = "A" | "B" | "C" | "D";
 
 /** Rätt gissning i Would you rather ger så här mycket till båda. */
 export const TRAFF_BELONING = 50;

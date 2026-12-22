@@ -27,6 +27,9 @@ export type Proto = {
   setProfil: (v: Profil) => void;
   foto: Trans;
   setFoto: (t: Trans) => void;
+  /** Spelarens egen bild från kameran. Utan den visas ett påhittat ansikte. */
+  fotoBild: string | null;
+  setFotoBild: (v: string | null) => void;
   ansluten: boolean;
   setAnsluten: (v: boolean) => void;
   redo: boolean;
@@ -67,6 +70,7 @@ export function ProtoProvider({
     utseende: 0,
   });
   const [foto, setFoto] = useState<Trans>(FOTO_STANDARD);
+  const [fotoBild, setFotoBild] = useState<string | null>(null);
   const [ansluten, setAnsluten] = useState(false);
   const [redo, setRedo] = useState(false);
   const [wyr, setWyr] = useState<Proto["wyr"]>({ egen: null, kompis: null });
@@ -106,6 +110,8 @@ export function ProtoProvider({
       nasta: () => gaTill(Math.min(antalSteg - 1, steg + 1)),
       foto,
       setFoto,
+      fotoBild,
+      setFotoBild,
       ansluten,
       setAnsluten,
       redo,
@@ -123,7 +129,7 @@ export function ProtoProvider({
       misstankar,
       setMisstanke: (nyckel, v) => setMisstankar((m) => ({ ...m, [nyckel]: v })),
     }),
-    [steg, gaTill, antalSteg, nissar, profil, foto, ansluten, redo, wyr, bud, gissning, tidigGissad, finalForseglad, misstankar],
+    [steg, gaTill, antalSteg, nissar, profil, foto, fotoBild, ansluten, redo, wyr, bud, gissning, tidigGissad, finalForseglad, misstankar],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
@@ -139,6 +145,12 @@ export function useFoto(id: NisseId): Trans {
   const v = useContext(Ctx);
   if (id === JAG && v) return v.foto;
   return FOTO_STANDARD;
+}
+
+/** Spelarens egen bild, om hen har tagit en. */
+export function useFotoBild(id: NisseId): string | null {
+  const v = useContext(Ctx);
+  return id === JAG && v ? v.fotoBild : null;
 }
 
 /** Var alla står i Would you rather, med spelarens egna val inräknade. */
